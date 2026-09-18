@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.NET & Full-Stack Interview Portal</title>
+  <meta name="description" content="Comprehensive Full-Stack & .NET Interview Preparation Portal with 380+ Curated Questions and Answers across C#, ASP.NET Core, SQL, Angular, Azure, Microservices, and more.">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <!-- Backdrop overlay for floating sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-area">
+          <div class="logo-icon">🚀</div>
+          <div class="logo-text">
+            <span class="portal-title">Interview Hub</span>
+            <span class="portal-subtitle">Full-Stack & .NET</span>
+          </div>
+        </div>
+        <button id="sidebarCloseBtn" class="sidebar-close-btn" title="Close Menu" aria-label="Close Navigation">
+          ✕
+        </button>
+        <button id="sidebarToggleBtn" class="sidebar-toggle-btn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-header">
+        <span class="sidebar-section-title">TOPICS</span>
+        <button id="addTopicSidebarBtn" class="sidebar-add-topic-btn" title="Create New Topic" onclick="openTopicManager('create')">
+          <span class="btn-icon">+</span>
+          <span>New Topic</span>
+        </button>
+      </div>
+      
+      <nav class="topic-list" id="topicList" aria-label="Topics Navigation">
+        <button class="topic-item active" data-topic="csharp" onclick="selectTopic('csharp')">
+          <span class="topic-icon">⚡</span>
+          <span class="topic-label">C#</span>
+          <span class="topic-count" id="count-csharp">0</span>
+        </button>
+        <button class="topic-item" data-topic="core" onclick="selectTopic('core')">
+          <span class="topic-icon">⚙️</span>
+          <span class="topic-label">.NET Core</span>
+          <span class="topic-count" id="count-core">0</span>
+        </button>
+        <button class="topic-item" data-topic="sql" onclick="selectTopic('sql')">
+          <span class="topic-icon">🗄️</span>
+          <span class="topic-label">SQL Server</span>
+          <span class="topic-count" id="count-sql">0</span>
+        </button>
+        <button class="topic-item" data-topic="angular" onclick="selectTopic('angular')">
+          <span class="topic-icon">🅰️</span>
+          <span class="topic-label">Angular</span>
+          <span class="topic-count" id="count-angular">0</span>
+        </button>
+        <button class="topic-item" data-topic="solid" onclick="selectTopic('solid')">
+          <span class="topic-icon">📐</span>
+          <span class="topic-label">SOLID & Patterns</span>
+          <span class="topic-count" id="count-solid">0</span>
+        </button>
+        <button class="topic-item" data-topic="microservices" onclick="selectTopic('microservices')">
+          <span class="topic-icon">🧩</span>
+          <span class="topic-label">Microservices</span>
+          <span class="topic-count" id="count-microservices">0</span>
+        </button>
+        <button class="topic-item" data-topic="azure" onclick="selectTopic('azure')">
+          <span class="topic-icon">☁️</span>
+          <span class="topic-label">Azure Cloud</span>
+          <span class="topic-count" id="count-azure">0</span>
+        </button>
+        <button class="topic-item" data-topic="WEBAPI" onclick="selectTopic('WEBAPI')">
+          <span class="topic-icon">🌐</span>
+          <span class="topic-label">Web API</span>
+          <span class="topic-count" id="count-WEBAPI">0</span>
+        </button>
+        <button class="topic-item" data-topic="ENTITYFRAMEWORK" onclick="selectTopic('ENTITYFRAMEWORK')">
+          <span class="topic-icon">📦</span>
+          <span class="topic-label">Entity Framework</span>
+          <span class="topic-count" id="count-ENTITYFRAMEWORK">0</span>
+        </button>
+        <button class="topic-item" data-topic="LINQ" onclick="selectTopic('LINQ')">
+          <span class="topic-icon">🔍</span>
+          <span class="topic-label">LINQ</span>
+          <span class="topic-count" id="count-LINQ">0</span>
+        </button>
+        <button class="topic-item" data-topic="SCENARIO" onclick="selectTopic('SCENARIO')">
+          <span class="topic-icon">💡</span>
+          <span class="topic-label">Scenario & Arch</span>
+          <span class="topic-count" id="count-SCENARIO">0</span>
+        </button>
+        
+        <div class="sidebar-divider"></div>
+
+        <button class="topic-item favorites-item" data-topic="favorites" onclick="selectTopic('favorites')">
+          <span class="topic-icon">⭐</span>
+          <span class="topic-label">Starred Questions</span>
+          <span class="topic-count" id="count-favorites">0</span>
+        </button>
+
+        <button class="topic-item manage-topics-nav-btn" onclick="openTopicManager('list')" title="Manage Topics & Generate Data JS">
+          <span class="topic-icon">⚙️</span>
+          <span class="topic-label">Manage Topics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stats-card">
+          <div class="stats-number" id="totalQuestionsCount">380+</div>
+          <div class="stats-label">Interview Questions</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Action Bar -->
+      <header class="top-header" id="topHeader">
+        <!-- Left Navigation Icon (Visible in half-window / responsive views) -->
+        <button id="navToggleBtn" class="nav-toggle-btn" title="Open Navigation Menu" aria-label="Open Topics Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="search-wrapper" id="searchWrapper">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input 
+            id="searchInput" 
+            class="search-input" 
+            type="text" 
+            placeholder="Search questions across all topics... (Press '/' to focus)" 
+            autocomplete="off"
+            aria-label="Search questions across all topics">
+          <button id="clearSearchBtn" class="clear-search-icon-btn" title="Clear Search (Esc)" onclick="clearSearch()" style="display: none;">
+            ✕
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <a href="manage.html" class="btn btn-secondary" title="Open Question & Answer Management Studio" style="text-decoration: none;">
+            <span class="btn-icon">🛠️</span>
+            <span class="btn-text">Manage Questions</span>
+          </a>
+          <button class="btn btn-secondary" onclick="randomQuestion()" title="Practice a random question from all topics">
+            <span class="btn-icon">🎲</span>
+            <span class="btn-text">Interview Mode</span>
+          </button>
+          <button class="btn btn-ghost" onclick="clearSearch()" title="Reset search and filters">
+            <span class="btn-icon">↺</span>
+            <span class="btn-text">Clear</span>
+          </button>
+          <button id="themeToggleBtn" class="btn btn-icon-only" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Banner -->
+      <section class="topic-banner">
+        <div class="topic-info">
+          <h1 id="activeTopicTitle" class="active-topic-title">C# Questions</h1>
+          <p id="activeTopicSubtitle" class="active-topic-subtitle">Foundations, OOPs, Memory Management, Async/Await, and C# Features</p>
+        </div>
+        <div class="topic-badge-count">
+          <span id="resultCountPill" class="count-pill">Showing 33 Questions</span>
+        </div>
+      </section>
+
+      <!-- Questions Button Grid -->
+      <section class="questions-section">
+        <div id="questionsGrid" class="question-grid">
+          <!-- Dynamically populated question buttons -->
+        </div>
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🔍</div>
+          <h3>No matching questions found</h3>
+          <p>Try different keywords or click Clear to reset the search.</p>
+          <button class="btn btn-primary" onclick="clearSearch()">Clear Search</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Draggable Answer Popup Modal -->
+  <div id="popupModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalCard" class="modal-card">
+      <!-- Modal Header (Draggable) -->
+      <div id="modalHeader" class="modal-header">
+        <div id="dragHandle" class="drag-handle" title="Drag to move popup">
+          <span class="drag-grip" aria-hidden="true">⠿</span>
+          <div class="modal-title-wrapper">
+            <span id="modalTopicBadge" class="modal-topic-badge">C#</span>
+            <h2 id="modalTitle" class="modal-title">Question Title</h2>
+          </div>
+        </div>
+        
+        <div class="modal-header-actions">
+          <button id="favoriteBtn" class="modal-action-btn" onclick="toggleCurrentFavorite()" title="Bookmark / Star this question" aria-label="Bookmark Question">
+            <span id="favoriteIcon">☆</span>
+          </button>
+          <button id="copyQuestionBtn" class="modal-action-btn" onclick="copyCurrentQuestion()" title="Copy Question Text" aria-label="Copy Question">
+            📋
+          </button>
+          <button id="copyAnswerBtn" class="modal-action-btn" onclick="copyCurrentAnswer()" title="Copy Answer HTML/Text" aria-label="Copy Answer">
+            📄
+          </button>
+          <button id="modalCloseBtn" class="modal-close-btn" onclick="closePopup()" title="Close Popup (Esc)" aria-label="Close Popup">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Modal Navigation Strip -->
+      <div class="modal-nav-bar">
+        <div class="modal-nav-left">
+          <button id="prevQuestionBtn" class="nav-arrow-btn" onclick="navigateQuestion(-1)" title="Previous question (Left Arrow)">
+            ← Previous
+          </button>
+          <span id="modalIndexTracker" class="modal-index-tracker">Question 1 of 33</span>
+          <button id="nextQuestionBtn" class="nav-arrow-btn" onclick="navigateQuestion(1)" title="Next question (Right Arrow)">
+            Next →
+          </button>
+        </div>
+        <div class="modal-copy-indicator" id="toastMessage"></div>
+      </div>
+
+      <!-- Modal Body (Answer content) -->
+      <div id="modalBody" class="modal-body" tabindex="0">
+        <div id="answerContent" class="answer-content">
+          <!-- Rich HTML answer loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <div class="modal-shortcuts-hint">
+          <span><kbd>Esc</kbd> Close</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic & Question Manager Modal -->
+  <div id="topicManagerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="topicManagerTitle">
+    <div class="modal-card topic-manager-card">
+      <!-- Modal Header -->
+      <div class="modal-header topic-manager-header">
+        <div class="modal-title-wrapper">
+          <span class="modal-topic-badge topic-manager-badge">📁 Topics</span>
+          <h2 id="topicManagerTitle" class="modal-title">Manage Topics & Data JS Files</h2>
+        </div>
+        <button class="modal-close-btn" onclick="closeTopicManager()" title="Close (Esc)" aria-label="Close Modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Navigation Strip -->
+      <div class="topic-modal-tabs">
+        <button class="topic-modal-tab active" id="tabTopicListBtn" onclick="switchTopicTab('list')">
+          <span>📚 All Topics</span>
+        </button>
+        <button class="topic-modal-tab" id="tabCreateTopicBtn" onclick="switchTopicTab('create')">
+          <span>✨ Create New Topic</span>
+        </button>
+        <button class="topic-modal-tab" id="tabAddQuestionBtn" onclick="switchTopicTab('question')">
+          <span>➕ Add Question & Generate JS</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: All Topics List -->
+      <div id="topicTabList" class="topic-tab-pane active">
+        <div class="topic-tab-header-actions">
+          <p class="topic-tab-desc">Browse, manage, and create questions or generate the standalone <code>.js</code> data file for any topic.</p>
+          <div class="tab-action-btns">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="connectDataFolder()" id="managerConnectFolderBtn" title="Connect to NewInterviewApp/data folder to save .js directly">
+              📁 <span id="managerFolderStatus">Connect data/ Folder</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchTopicTab('create')">
+              + New Topic
+            </button>
+          </div>
+        </div>
+        <div id="topicManagerGrid" class="topic-manager-grid">
+          <!-- Dynamically populated topic cards -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Create New Topic -->
+      <div id="topicTabCreate" class="topic-tab-pane" style="display: none;">
+        <form id="createTopicForm" onsubmit="handleCreateTopicSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newTopicName">Topic Title <span class="required">*</span></label>
+              <input type="text" id="newTopicName" class="form-control" placeholder="e.g. Docker & Containers" required oninput="handleTopicTitleInput(this.value)">
+              <span class="form-hint">Displayed in the left navigation sidebar and header banner.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="newTopicKey">Topic Key / Slug <span class="required">*</span></label>
+              <input type="text" id="newTopicKey" class="form-control" placeholder="e.g. docker" required>
+              <span class="form-hint">Used for filename (e.g. <code>data/docker-data.js</code>) and variable.</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label>Topic Icon / Emoji</label>
+              <div class="icon-picker-row">
+                <input type="text" id="newTopicIcon" class="form-control icon-input" value="🐳" maxlength="4">
+                <div class="emoji-chips-grid">
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🐳')">🐳</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🐍')">🐍</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🦀')">🦀</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🚀')">🚀</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('⚡')">⚡</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('⚙️')">⚙️</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🗄️')">🗄️</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🅰️')">🅰️</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('📐')">📐</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🧩')">🧩</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('☁️')">☁️</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🌐')">🌐</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('📦')">📦</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🔍')">🔍</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('💡')">💡</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🛡️')">🛡️</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('💻')">💻</button>
+                  <button type="button" class="emoji-chip" onclick="selectTopicEmoji('🎯')">🎯</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="newTopicSubtitle">Topic Subtitle / Description</label>
+              <input type="text" id="newTopicSubtitle" class="form-control" placeholder="e.g. Images, Containers, Dockerfile, Volumes, Networking, and Compose">
+              <span class="form-hint">Displayed below the active topic title in the main banner.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="switchTopicTab('list')">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <span>✨ Create Topic</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Add Question & Generate Data JS -->
+      <div id="topicTabQuestion" class="topic-tab-pane" style="display: none;">
+        <form id="addQuestionForm" onsubmit="handleSaveQuestionAndJsSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="modalQuestionTopicSelect">Select Target Topic <span class="required">*</span></label>
+              <select id="modalQuestionTopicSelect" class="form-control" required onchange="handleTopicSelectChange(this.value)">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="modalQuestionTitle">Question Title <span class="required">*</span></label>
+              <input type="text" id="modalQuestionTitle" class="form-control" placeholder="e.g. What is Docker Container vs Image?" required>
+            </div>
+
+            <div class="form-group full-width">
+              <div class="editor-header-bar">
+                <label for="modalQuestionAnswer">Answer Content (HTML supported) <span class="required">*</span></label>
+                <div class="editor-mini-toolbar">
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('p')" title="Paragraph">&lt;p&gt;</button>
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('bold')" title="Bold"><strong>B</strong></button>
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('code')" title="Inline Code">&lt;code&gt;</button>
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('pre')" title="Code Block">&lt;pre&gt;</button>
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('ul')" title="Bullet List">&lt;ul&gt;</button>
+                  <button type="button" class="mini-tool-btn" onclick="insertAnswerFormat('tip')" title="Tip Box">💡 Tip</button>
+                </div>
+              </div>
+              <textarea id="modalQuestionAnswer" class="form-control answer-textarea" rows="8" placeholder="<p>Enter comprehensive answer here...</p>" required oninput="updateAnswerPreview()"></textarea>
+            </div>
+
+            <!-- Live Answer Preview -->
+            <div class="form-group full-width preview-container">
+              <label class="preview-label">Live Preview:</label>
+              <div id="modalAnswerPreview" class="answer-content answer-preview-box">
+                <p class="preview-placeholder">Type an answer above to see live preview...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions question-actions-bar">
+            <div class="action-hints">
+              <span id="diskStatusHint" class="status-hint">💾 Saves into repository and writes <code>data/&lt;topic&gt;-data.js</code></span>
+            </div>
+            <div class="action-buttons-group">
+              <button type="button" class="btn btn-secondary" onclick="switchTopicTab('list')">Cancel</button>
+              <button type="button" class="btn btn-secondary" id="downloadJsBtn" onclick="handleDownloadCurrentTopicJs()" title="Download JS file directly">
+                📥 Download .js
+              </button>
+              <button type="submit" class="btn btn-primary" id="saveAndGenerateBtn">
+                <span>💾 Save Question & Generate JS</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts: Data Files and Main Logic -->
+  <script src="data/data.js"></script>
+  <script src="data/csharp-data.js"></script>
+  <script src="data/core-data.js"></script>
+  <script src="data/sql-data.js"></script>
+  <script src="data/angular-data.js"></script>
+  <script src="data/solid-data.js"></script>
+  <script src="data/microservices-data.js"></script>
+  <script src="data/azure-data.js"></script>
+  <script src="data/webapi-data.js"></script>
+  <script src="data/linq-data.js"></script>
+  <script src="data/scenario-data.js"></script>
+  <script src="data/entity-data.js"></script>
+  <script src="data/docker-data.js"></script>
+  <script src="data/ai-data.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
